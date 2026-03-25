@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why Does Atlanta Need Beltline Rail?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #0a0a0a;
+            --white: #f5f5f0;
+            --gold: #d4a853;
+            --rust: #c45c3e;
+            --blue: #2d5a7b;
+            --cream: #ebe5d9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Source Serif 4', Georgia, serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* Grain overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            background: linear-gradient(135deg, var(--black) 0%, #1a1a18 50%, var(--black) 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 2px,
+                rgba(212, 168, 83, 0.03) 2px,
+                rgba(212, 168, 83, 0.03) 4px
+            );
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .site-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(3rem, 12vw, 10rem);
+            line-height: 0.9;
+            letter-spacing: -0.02em;
+            color: var(--white);
+            margin-bottom: 2rem;
+            animation: slideUp 1s ease-out;
+        }
+
+        .site-title span {
+            display: block;
+        }
+
+        .site-title .highlight {
+            color: var(--gold);
+            position: relative;
+        }
+
+        .site-title .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 0.1em;
+            left: 0;
+            width: 100%;
+            height: 0.08em;
+            background: var(--rust);
+            animation: expandLine 0.8s ease-out 0.5s both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes expandLine {
+            from {
+                transform: scaleX(0);
+                transform-origin: left;
+            }
+            to {
+                transform: scaleX(1);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            max-width: 700px;
+            color: var(--cream);
+            opacity: 0.9;
+            animation: fadeIn 1s ease-out 0.3s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 0.9; }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--gold);
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* Main Content */
+        .content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 6rem 2rem;
+        }
+
+        .section {
+            margin-bottom: 5rem;
+            opacity: 0;
+            transform: translateY(40px);
+            animation: revealSection 0.8s ease-out forwards;
+        }
+
+        .section:nth-child(1) { animation-delay: 0.1s; }
+        .section:nth-child(2) { animation-delay: 0.2s; }
+        .section:nth-child(3) { animation-delay: 0.3s; }
+        .section:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes revealSection {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.02em;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::before {
+            content: '';
+            position: absolute;
+            left: -1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 70%;
+            background: var(--rust);
+        }
+
+        p {
+            font-size: 1.15rem;
+            margin-bottom: 1.5rem;
+            color: var(--cream);
+        }
+
+        a {
+            color: var(--gold);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        a:hover {
+            border-bottom-color: var(--gold);
+        }
+
+        /* Stats Block */
+        .stat-block {
+            background: linear-gradient(135deg, rgba(45, 90, 123, 0.15) 0%, rgba(196, 92, 62, 0.1) 100%);
+            border-left: 4px solid var(--rust);
+            padding: 2rem;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .stat-block::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 1px,
+                rgba(255,255,255,0.02) 1px,
+                rgba(255,255,255,0.02) 2px
+            );
+            pointer-events: none;
+        }
+
+        .stat-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--white);
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Comparison Visual */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 3rem 0;
+            padding: 2rem;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid rgba(212, 168, 83, 0.2);
+        }
+
+        .comparison-item {
+            text-align: center;
+        }
+
+        .comparison-item .number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            color: var(--gold);
+        }
+
+        .comparison-item .unit {
+            font-size: 1.5rem;
+            color: var(--rust);
+        }
+
+        .comparison-item .label {
+            font-size: 0.9rem;
+            color: var(--cream);
+            opacity: 0.7;
+            margin-top: 0.5rem;
+        }
+
+        /* Pull Quote */
+        .pull-quote {
+            font-size: 1.8rem;
+            font-style: italic;
+            color: var(--white);
+            border-left: 3px solid var(--gold);
+            padding-left: 2rem;
+            margin: 3rem 0;
+            line-height: 1.4;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(180deg, var(--black) 0%, #15150f 100%);
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2rem, 6vw, 4rem);
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+
+        .cta-text {
+            font-size: 1.2rem;
+            color: var(--cream);
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.3rem;
+            letter-spacing: 0.1em;
+            padding: 1rem 3rem;
+            background: var(--rust);
+            color: var(--white);
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .cta-button:hover {
+            background: var(--gold);
+            color: var(--black);
+            transform: translateY(-2px);
+            border-bottom: none;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            color: var(--cream);
+            opacity: 0.5;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .comparison {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            h2::before {
+                left: -1rem;
+            }
+
+            .content {
+                padding: 4rem 1.5rem;
+            }
+
+            .pull-quote {
+                font-size: 1.4rem;
+                padding-left: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="site-title">
+                <span>Why Does Atlanta</span>
+                <span>Need <span class="highlight">Beltline Rail</span>?</span>
+            </h1>
+            <p class="hero-subtitle">
+                Atlanta's traffic nightmare has a solution. It's not more roads. It's not congestion pricing. 
+                It's giving Atlantans a real alternative to sitting in their cars.
+            </p>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+        </div>
+    </section>
+
+    <main class="content">
+        <article class="section">
+            <h2>The Problem We All Know</h2>
+            <p>
+                Ask any Atlantan what they hate most about our city. There's a pretty good chance 
+                they'll say it's the traffic. We all know it takes an hour to get from Atlanta to Atlanta. 
+                The worst part? Traffic is just going to keep getting worse.
+            </p>
+            
+            <div class="stat-block">
+                <div class="stat-number">1.8M</div>
+                <div class="stat-label">New residents expected in metro Atlanta by 2050</div>
+            </div>
+            
+            <p>
+                The Atlanta Regional Commission forecasts the region could add 1.8 million new residents 
+                by 2050. That's almost a 30% increase. When more people want to hit the road, using those 
+                roads gets worse. Traffic is going to get worse and there's pretty much nothing we can do about it.
+            </p>
+            <p>
+                Well, there are "solutions", but each gets you laughed out of town. New parkways and bypasses? 
+                You'd have to run them through historic neighborhoods. Congestion pricing like New York City? 
+                Good luck telling anyone from Georgia when and where they can hit the road.
+            </p>
+        </article>
+
+        <article class="section">
+            <h2>The Alternative That Actually Works</h2>
+            <p>
+                There is another way out of this traffic nightmare: we need alternatives to driving. 
+                Walking. Biking. Trains. The great thing about each of these methods is that they are 
+                incredibly efficient at handling increased demand.
+            </p>
+            <p>
+                Yes, the Beltline can get crowded. But what if you took all the people out on the Beltline 
+                during a sunny Saturday and put them each into their own car? Can you imagine how bad that 
+                traffic would be?
+            </p>
+            
+            <div class="comparison">
+                <div class="comparison-item">
+                    <div class="number">85<span class="unit">ft</span></div>
+                    <div class="label">One Siemens S70 train<br>carrying 150 passengers</div>
+                </div>
+                <div class="comparison-item">
+                    <div class="number">2,250<span class="unit">ft</span></div>
+                    <div class="label">150 cars lined up<br>one passenger each</div>
+                </div>
+            </div>
+            
+            <p>
+                Each alternative transport method has its disadvantages. Are you really going to walk more 
+                than half a mile in this heat? Trains never get you exactly where you want to go. And biking 
+                up Atlanta's hills? That's where Beltline Rail comes in: it bridges together these different 
+                types of travel to combat their deficiencies.
+            </p>
+        </article>
+
+        <article class="section">
+            <h2>Why Start on the Eastside?</h2>
+            <p>
+                Public infrastructure projects cost a ton of money. To convince people that increasing taxes 
+                to pay for these projects is the right thing to do, we need to give Atlantans a vision for 
+                what car-alternative transport could look like.
+            </p>
+            
+            <p class="pull-quote">
+                The Eastside Beltline is our favorite public space and a stage that the whole city can see. 
+                If we can make it work here, it could work anywhere in Atlanta.
+            </p>
+            
+            <p>
+                Some critics argue that Eastside Rail would serve mostly affluent residents and do little 
+                for the working class. But this is based on a wrong idea of what public transit can be. 
+                To those critics, public transit is only a welfare project meant to support those who 
+                can't afford cars.
+            </p>
+            <p>
+                To me, it's a public good that every single Atlantan could use to avoid traffic. And 
+                let's be frank: if we want more new infrastructure projects, that tax revenue is mostly 
+                going to come from our wealthiest residents. That's generally how taxes work. If we 
+                eventually want to fund equity-focused infrastructure projects all over the city, we 
+                have to show every single Atlantan that public transit could be for them.
+            </p>
+        </article>
+
+        <article class="section">
+            <h2>The Bottom Line</h2>
+            <p>
+                The Eastside Beltline doesn't need Beltline Rail. But Beltline Rail needs the Eastside 
+                Beltline, and Atlanta needs Beltline Rail.
+            </p>
+            <p>
+                Nowhere else in the city do we have the perfect mix of walkability and exposure to every 
+                type of Atlantan. In the perfect system, we would use a mix of heavy and light rail to 
+                travel distances too long or hilly for walking or biking, then do the walking or biking 
+                the rest of the way. A light rail in Atlanta's most walkable corridor is the perfect use 
+                case for this plan.
+            </p>
+        </article>
+    </main>
+
+    <section class="cta-section">
+        <div class="cta-content">
+            <h2 class="cta-title">Tell Mayor Dickens</h2>
+            <p class="cta-text">
+                If you're interested in trying new ways to deal with Atlanta's traffic nightmare, 
+                let the Mayor know that we have to show Atlantans transit done right through 
+                Eastside Beltline Rail.
+            </p>
+            <a href="https://www.atlantaga.gov/government/mayor-s-office/contact-the-mayor" class="cta-button" target="_blank">
+                Contact the Mayor's Office
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>WhyDoesAtlantaNeedBeltlineRail.com</p>
+    </footer>
+</body>
+</html>
